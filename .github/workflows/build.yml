@@ -1,0 +1,50 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build release APK
+        run: gradle :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Read version
+        id: ver
+        run: echo "name=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+
+      - name: Name APK
+        run: cp app/build/outputs/apk/release/app-release.apk "TapClip-${{ steps.ver.outputs.name }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TapClip-${{ steps.ver.outputs.name }}
+          path: TapClip-${{ steps.ver.outputs.name }}.apk
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.ver.outputs.name }}"
+          if gh release view "v$V" >/dev/null 2>&1; then
+            gh release upload "v$V" "TapClip-$V.apk" --clobber
+          else
+            gh release create "v$V" "TapClip-$V.apk" --title "TapClip $V" --notes "TapClip version $V. Download TapClip-$V.apk below and open it on your phone to install."
+          fi

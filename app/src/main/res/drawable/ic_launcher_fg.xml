@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Film strip with a red cut mark -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M30,38 h48 a4,4 0 0 1 4,4 v24 a4,4 0 0 1 -4,4 h-48 a4,4 0 0 1 -4,-4 v-24 a4,4 0 0 1 4,-4z" />
+    <path android:fillColor="#2E9BF0"
+        android:pathData="M31,41h4v4h-4z M39,41h4v4h-4z M65,41h4v4h-4z M73,41h4v4h-4z M31,63h4v4h-4z M39,63h4v4h-4z M65,63h4v4h-4z M73,63h4v4h-4z" />
+    <path android:fillColor="#2E9BF0"
+        android:pathData="M47,47 L59,54 L47,61z" />
+    <path android:fillColor="#E53935"
+        android:pathData="M62,30 h4 v48 h-4z" />
+</vector>
